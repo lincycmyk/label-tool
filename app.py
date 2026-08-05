@@ -1,7 +1,6 @@
 import streamlit as st
 import fitz  # PyMuPDF
 import io
-import time
 
 # --- PAGE CONFIG ---
 st.set_page_config(page_title="JKL Farm - Label Protector", page_icon="🚜", layout="centered")
@@ -14,8 +13,8 @@ st.markdown("<p style='text-align: center; color: grey;'>Secure Branding for Dai
 uploaded_file = st.file_uploader("Upload your daily Meesho PDF", type="pdf", label_visibility="collapsed")
 
 if uploaded_file is not None:
-    # Native animated status box
-    with st.status("🐎 JKL Farm Horse is processing your shipment...", expanded=True) as status:
+    # Processing notification
+    with st.spinner("Processing labels..."):
         try:
             original_name = uploaded_file.name
             doc = fitz.open(stream=uploaded_file.read(), filetype="pdf")
@@ -38,8 +37,7 @@ if uploaded_file is not None:
             doc.save(output_pdf)
             doc.close()
             
-            time.sleep(1) # Visual pause
-            status.update(label="✅ Labels Branded Successfully!", state="complete", expanded=False)
+            st.success("✅ Labels Branded Successfully!")
             st.balloons() 
             
             st.download_button(
@@ -54,4 +52,4 @@ if uploaded_file is not None:
             st.error(f"Error processing PDF: {e}")
 
 st.markdown("---")
-st.caption("Admin Tool v4.2 | Optimized for Nagercoil Operations")
+st.caption("Admin Tool v5.0 | Optimized for Nagercoil Operations")
